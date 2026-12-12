@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>আমার পঠিত বই</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7c2d12">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f6f3ee;--sf:#fff;--ink:#27201a;--mu:#6b5f55;--ln:#ddd3c7;--ac:#9a3412;--ai:#fff;--st:#d97706;--dg:#b42318}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16120f;--sf:#211b16;--ink:#efe7dd;--mu:#a99b8d;--ln:#3a3028;--ac:#fb923c;--ai:#1c1005;--st:#fbbf24;--dg:#ff8a80}}
+:root[data-theme="dark"]{--bg:#16120f;--sf:#211b16;--ink:#efe7dd;--mu:#a99b8d;--ln:#3a3028;--ac:#fb923c;--ai:#1c1005;--st:#fbbf24;--dg:#ff8a80}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Hind Siliguri","Noto Sans Bengali","Nirmala UI","Kalpurush",system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:12px 12px 40px}
+.top{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.3rem;margin:0}h2{font-size:1rem;margin:0 0 8px}
+.sub,.mu{color:var(--mu);font-size:.85rem;margin:2px 0 10px}
+.ic{background:var(--sf);border:1px solid var(--ln);border-radius:999px;width:42px;height:42px;font-size:1.1rem;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;padding:9px;border:1px solid var(--ln);background:var(--sf);border-radius:10px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.stats b{display:block;font-size:1.25rem;color:var(--ac)}.stats span{font-size:.75rem;color:var(--mu)}
+input,select,textarea,button{font:inherit;color:inherit}
+input:not([type=checkbox]),select,textarea{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 9px;font-size:16px;min-height:40px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+textarea{min-height:64px;resize:vertical}
+.f{display:block;margin-bottom:8px}.f span{display:block;font-size:.78rem;color:var(--mu)}
+.r2{display:flex;gap:8px}.r2>*{flex:1;min-width:0}
+.btn{background:var(--ac);color:var(--ai);border:0;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ln)}.btn.full{width:100%}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
+.chip{flex:none;border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:3px 11px;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.bk{border:1px solid var(--ln);background:var(--sf);border-radius:10px;margin-bottom:6px;padding:8px 10px;cursor:pointer}
+.bk b{display:block}.bk small{color:var(--mu)}.bk .rt{color:var(--st);white-space:nowrap}
+.bk .l{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.stars{display:flex;gap:2px;margin-bottom:8px}.stars button{background:none;border:0;font-size:1.7rem;color:var(--ln);cursor:pointer;padding:0 3px}.stars button.on{color:var(--st)}
+.gb{border:1px solid var(--ln);border-radius:8px;margin:6px 0;max-height:220px;overflow:auto}
+.gb button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:8px;cursor:pointer}
+.empty{text-align:center;color:var(--mu);padding:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:7px 14px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}
+.toast.on{opacity:1}
+.cc{display:inline-flex;gap:4px;align-items:center;border:1px solid var(--ln);border-radius:999px;padding:2px 4px 2px 10px;margin:0 6px 6px 0}
+.cc button{background:none;border:0;color:var(--dg);cursor:pointer}
+#pw{color:#000;background:#fff;border:1px solid var(--ln);padding:10px;border-radius:8px}
+#pw h3{margin:0 0 6px;font-size:11pt}
+#pv{column-gap:18px;font-size:9.5pt;line-height:1.35}
+#pv div{break-inside:avoid;padding:1px 0}
+@media print{.w>*:not(#pc){display:none!important}#pc>*:not(#pw){display:none!important}body{background:#fff}.w{padding:0;max-width:none}#pw{border:0;padding:0}@page{margin:10mm}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><h1>📚 আমার পঠিত বই</h1><div style="display:flex;gap:8px"><button class="ic" id="gr" type="button" aria-label="সেটিংস">⚙</button><button class="ic" id="th" type="button" aria-label="থিম">🌓</button></div></div>
+<p class="sub" id="st">লোড হচ্ছে…</p>
+
+<section class="card" id="sc" hidden><h2>গুগল শিটের সাথে যুক্ত করুন</h2>
+<label class="f"><span>Apps Script Web app লিংক</span><input id="cu" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></label>
+<label class="f"><span>গোপন কোড</span><input id="ck" type="password" autocomplete="off"></label>
+<div class="r2" style="margin-bottom:10px"><button class="btn" id="cs" type="button">সংরক্ষণ ও সিংক</button><button class="btn alt" id="cn" type="button">এখনই সিংক</button></div>
+<h2>বইয়ের বিভাগ</h2><div id="cl"></div>
+<div class="r2"><input id="cnew" placeholder="নতুন বিভাগের নাম"><button class="btn alt" id="cadd" type="button" style="flex:0 0 auto">যোগ</button></div>
+<h2 style="margin-top:12px">লেখকের নাম</h2><button class="btn alt full" id="unify" type="button">সব লেখকের নাম একরূপ করুন</button>
+<button class="btn alt full" id="bkb" type="button" style="margin-top:8px">এখনই Drive-এ ব্যাকআপ</button></section>
+
+<div class="tabs"><button type="button" data-t="a" aria-pressed="true">তালিকা</button><button type="button" data-t="b" aria-pressed="false">+ নতুন বই</button><button type="button" data-t="c" aria-pressed="false">প্রিন্ট</button></div>
+
+<div id="pa">
+<section class="card stats"><div><b id="s1">0</b><span>পড়া বই</span></div><div><b id="s2">0</b><span>এই বছর</span></div><div><b id="s3">–</b><span>গড় রেটিং</span></div><div><b id="s4">0</b><span>মোট পৃষ্ঠা</span></div></section>
+<input id="q" type="search" placeholder="বই বা লেখক খুঁজুন…" style="margin-bottom:8px">
+<div class="chips" id="sch"></div>
+<select id="fc" style="margin-bottom:8px"></select>
+<div id="list"></div>
+</div>
+
+<div id="pb" hidden><section class="card"><h2 id="ft">নতুন বই</h2>
+<label class="f"><span>বইয়ের নাম *</span><div class="r2"><input id="fT" autocomplete="off"><button class="btn alt" id="gb" type="button" style="flex:0 0 auto">🔍 খুঁজুন</button></div></label>
+<div class="gb" id="gbr" hidden></div>
+<label class="f"><span>লেখক (অল্প লিখলেই নাম আসবে)</span><input id="fA" list="al" autocomplete="off"></label><datalist id="al"></datalist>
+<div class="r2"><label class="f"><span>অনুবাদক</span><input id="fR"></label><label class="f"><span>প্রকাশনী</span><input id="fP"></label></div>
+<div class="r2"><label class="f"><span>ভাষা</span><select id="fL"></select></label><label class="f"><span>পৃষ্ঠা সংখ্যা</span><input id="fG" type="number" inputmode="numeric" min="0"></label></div>
+<label class="f"><span>বিভাগ</span><select id="fC"></select></label>
+<span class="mu" style="display:block">রেটিং (আবার চাপলে মুছবে)</span><div class="stars" id="fS"></div>
+<div class="r2"><label class="f"><span>কীভাবে পড়েছি</span><select id="fH"></select></label><label class="f"><span>অবস্থা</span><select id="fU"></select></label></div>
+<div class="r2"><label class="f"><span>শুরুর তারিখ</span><input id="fB" type="date"></label><label class="f"><span>শেষ করার তারিখ</span><input id="fE" type="date"></label></div>
+<label class="f"><span>আমার মন্তব্য</span><textarea id="fN"></textarea></label>
+<label class="f"><span>প্রিয় উক্তি</span><textarea id="fQ"></textarea></label>
+<button class="btn full" id="fsv" type="button">সংরক্ষণ করুন</button>
+<div class="r2" style="margin-top:8px"><button class="btn alt" id="fcn" type="button">বাতিল</button><button class="btn alt" id="fdl" type="button" style="color:var(--dg)" hidden>মুছুন</button></div></section></div>
+
+<div id="pc" hidden>
+<section class="card"><h2>প্রিন্টের সেটিং</h2>
+<div class="r2"><label class="f"><span>কোন বই</span><select id="pS"></select></label><label class="f"><span>বছর (শেষ করার)</span><select id="pY"></select></label></div>
+<div class="r2"><label class="f"><span>কলাম</span><select id="pK"><option>1</option><option selected>2</option><option>3</option></select></label>
+<label class="f"><span>ক্রম</span><select id="pO"><option value="e">শেষ করার তারিখ</option><option value="t">বইয়ের নাম</option><option value="a">লেখক</option></select></label></div>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px"><label><input type="checkbox" id="pa1" checked> লেখক</label><label><input type="checkbox" id="pr1" checked> রেটিং</label><label><input type="checkbox" id="pd1" checked> তারিখ</label><label><input type="checkbox" id="pc1"> বিভাগ</label></div>
+<button class="btn full" id="pp" type="button">🖨 প্রিন্ট করুন</button>
+<p class="mu">গুগল শিট থেকে ছাপতে চাইলে শিটের "প্রিন্ট" ট্যাব খুলে File → Print দিন (Fit to width, Margins: Narrow)।</p></section>
+<section id="pw"><h3 id="ph"></h3><div id="pv"></div></section>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var CATS=['উপন্যাস','গল্প','কবিতা','নাটক','প্রবন্ধ','ইতিহাস','ধর্ম','জীবনী','বিজ্ঞান','আত্মউন্নয়ন','কম্পিউটার-প্রযুক্তি','ভ্রমণ','শিশু-কিশোর','অন্যান্য'];
+var LANGS=['বাংলা','ইংরেজি','আরবি','হিন্দি/উর্দু','অন্যান্য'],HOW=['ছাপা বই','ই-বুক/PDF','অডিওবুক','ধার করে','লাইব্রেরি'],ST=['শেষ করেছি','পড়ছি','পড়ব','মাঝপথে ছেড়েছি'];
+var S={books:[],cats:CATS.slice(),theme:'',st:'সব',cat:'',q:'',edit:null,rate:0},upd=0,dirty=false,busy=false,ready=false,CFG={url:'',key:'',linked:false},LK='bookpwa-v1',stt,bt,GBL=[];
+var $=function(i){return document.getElementById(i)};
+function uid(){return Math.random().toString(36).slice(2,9)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function opts(a,v,blank){return (blank?'<option value="">'+blank+'</option>':'')+a.map(function(x){return '<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>'}).join('')}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dshort(s){var p=String(s||'').split('-');return p.length<3?'':p[2]+'/'+p[1]+'/'+p[0].slice(2)}
+function stars(n){n=n||0;return n?'★'.repeat(n)+'☆'.repeat(5-n):''}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2400)}
+
+// লেখকের নাম মেলানো (বানান/ফাঁকা/যতিচিহ্নের পার্থক্য ধরে)
+function nk(s){s=String(s).normalize('NFC').toLowerCase().replace(/[.\-,()'"’‘।\u200c\u200d\s]/g,'');
+return s.replace(/\u09AF\u09BC/g,'\u09AF').replace(/[\u09A1\u09A2]\u09BC/g,'\u09B0').replace(/\u09BC|\u0981/g,'').replace(/\u09C2/g,'\u09C1').replace(/\u09C0/g,'\u09BF').replace(/\u09A3/g,'\u09A8').replace(/[\u09B6\u09B7]/g,'\u09B8').replace(/\u0988/g,'\u0987').replace(/\u098A/g,'\u0989')}
+function lev(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var c=[i];for(j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+function same(a,b){var x=nk(a),y=nk(b);if(x===y)return true;var m=Math.min(x.length,y.length);return m>=6&&lev(x,y)<=(m>=12?2:1)}
+function tidy(s){return String(s||'').replace(/\s+/g,' ').trim()}
+function authors(){var c={};S.books.forEach(function(b){if(b.author)c[b.author]=(c[b.author]||0)+1});return Object.keys(c).sort(function(a,b){return c[b]-c[a]})}
+function canon(a){a=tidy(a);if(!a)return a;var L=authors();for(var i=0;i<L.length;i++)if(same(a,L[i]))return L[i];return a}
+function unify(){var reps=[],map={},n=0;authors().forEach(function(a){var r=reps.filter(function(x){return same(a,x)})[0];if(r)map[a]=r;else{reps.push(a);map[a]=a}});
+S.books.forEach(function(b){if(b.author&&map[b.author]!==b.author){b.author=map[b.author];n++}});return n}
+
+// সংরক্ষণ ও সিংক
+function persist(){try{localStorage.setItem(LK,JSON.stringify({d:{books:S.books,cats:S.cats,theme:S.theme},upd:upd,dirty:dirty,cfg:CFG}))}catch(e){}}
+function setStatus(t){$('st').textContent=t}
+function status(){setStatus(!CFG.url?'ℹ শুধু এই ডিভাইসে সংরক্ষিত। ⚙ চেপে গুগল শিট যুক্ত করুন':!navigator.onLine?'⚠ অফলাইন — বদল জমা আছে, নেট পেলে সিংক হবে':dirty?'সিংক বাকি…':'✓ গুগল শিটের সাথে সিংক হয়েছে')}
+function save(){if(!ready)return;upd=Date.now();dirty=true;persist();status();clearTimeout(stt);stt=setTimeout(sync,1500)}
+function api(a,x){return fetch(CFG.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:CFG.key,action:a},x||{}))}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'ব্যর্থ');return j})}
+function applyS(d,sv){S.books=d.books||[];S.cats=d.cats||CATS.slice();S.theme=d.theme||'';upd=sv;dirty=false;ready=false;init()}
+function sync(){if(!CFG.url||!CFG.key||!navigator.onLine||busy||!ready)return;busy=true;setStatus('সিংক হচ্ছে…');
+api('get').then(function(j){var sv=j.updatedAt||0,first=!CFG.linked;
+if(sv>upd||(first&&j.data.books.length)){applyS(j.data,sv);return}
+if(dirty){var u=upd;return api('save',{data:{books:S.books,cats:S.cats,theme:S.theme,updatedAt:u}}).then(function(){if(upd===u)dirty=false;clearTimeout(bt);bt=setTimeout(function(){api('backup').catch(function(){})},12000)})}
+}).then(function(){busy=false;CFG.linked=true;persist();status();if(dirty)stt=setTimeout(sync,1500)},function(e){busy=false;setStatus('সিংক হয়নি: '+(e&&e.message||e)+' — পরে আবার চেষ্টা হবে')})}
+window.addEventListener('online',sync);window.addEventListener('offline',status);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
+
+function theme(){var r=document.documentElement;if(S.theme)r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme');$('th').textContent=S.theme==='dark'?'🌙':S.theme==='light'?'☀️':'🌓'}
+function init(){theme();fillSel();render();renderForm();renderPrint();ready=true;status()}
+function fillSel(){$('fC').innerHTML=opts(S.cats,'','— বিভাগ বেছে নিন —');$('fL').innerHTML=opts(LANGS,'বাংলা');$('fH').innerHTML=opts(HOW,'ছাপা বই');$('fU').innerHTML=opts(ST,'শেষ করেছি');
+$('fc').innerHTML=opts(S.cats,S.cat,'সব বিভাগ');$('cl').innerHTML=S.cats.map(function(c){return '<span class="cc">'+esc(c)+'<button type="button" data-rc="'+esc(c)+'" aria-label="বাদ দিন">✕</button></span>'}).join('');
+$('al').innerHTML=authors().map(function(a){return '<option value="'+esc(a)+'">'}).join('');
+$('sch').innerHTML=['সব'].concat(ST).map(function(s){return '<button type="button" class="chip" data-s="'+s+'" aria-pressed="'+(S.st===s)+'">'+s+'</button>'}).join('');
+var ys={};S.books.forEach(function(b){if(b.end)ys[b.end.slice(0,4)]=1});$('pY').innerHTML=opts(Object.keys(ys).sort().reverse(),$('pY').value,'সব বছর');$('pS').innerHTML=opts(ST,'শেষ করেছি','সব অবস্থা')}
+
+function render(){var yr=today().slice(0,4),fin=S.books.filter(function(b){return b.status==='শেষ করেছি'}),rt=fin.filter(function(b){return b.rating});
+$('s1').textContent=fin.length;$('s2').textContent=fin.filter(function(b){return (b.end||'').slice(0,4)===yr}).length;
+$('s3').textContent=rt.length?(rt.reduce(function(s,b){return s+b.rating},0)/rt.length).toFixed(1):'–';$('s4').textContent=fin.reduce(function(s,b){return s+(+b.pages||0)},0);
+var q=nk(S.q),L=S.books.filter(function(b){return (S.st==='সব'||b.status===S.st)&&(!S.cat||b.cat===S.cat)&&(!q||nk(b.title+b.author).indexOf(q)>=0)}).sort(function(a,b){return (b.end||b.start||'')<(a.end||a.start||'')?-1:1});
+$('list').innerHTML=L.length?L.map(function(b){return '<div class="bk" data-id="'+b.id+'"><div class="l"><b>'+esc(b.title)+'</b><span class="rt">'+stars(b.rating)+'</span></div><small>'+esc(b.author||'লেখক অজানা')+(b.cat?' · '+esc(b.cat):'')+' · '+esc(b.status)+(b.end?' · '+dshort(b.end):'')+'</small></div>'}).join(''):'<div class="empty">কোনো বই নেই। "+ নতুন বই" চেপে যোগ করুন।</div>'}
+
+function renderForm(){var b=S.edit&&S.books.filter(function(x){return x.id===S.edit})[0]||{};$('ft').textContent=b.id?'বই সম্পাদনা':'নতুন বই';
+$('fT').value=b.title||'';$('fA').value=b.author||'';$('fR').value=b.tr||'';$('fP').value=b.pub||'';$('fL').value=b.lang||'বাংলা';$('fG').value=b.pages||'';$('fC').value=b.cat||'';
+$('fH').value=b.how||'ছাপা বই';$('fU').value=b.status||'শেষ করেছি';$('fB').value=b.start||'';$('fE').value=b.end||'';$('fN').value=b.note||'';$('fQ').value=b.quote||'';$('fdl').hidden=!b.id;S.rate=b.rating||0;$('gbr').hidden=true;stars_()}
+function stars_(){$('fS').innerHTML=[1,2,3,4,5].map(function(i){return '<button type="button" data-r="'+i+'" class="'+(i<=S.rate?'on':'')+'" aria-label="'+i+' তারা">★</button>'}).join('')}
+function tab(t){document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});$('pa').hidden=t!=='a';$('pb').hidden=t!=='b';$('pc').hidden=t!=='c';if(t==='c')renderPrint();window.scrollTo(0,0)}
+function edit(id){S.edit=id;renderForm();tab('b')}
+
+// প্রিন্ট প্রিভিউ
+function renderPrint(){var s=$('pS').value,y=$('pY').value,o=$('pO').value;
+var L=S.books.filter(function(b){return (!s||b.status===s)&&(!y||(b.end||'').slice(0,4)===y)});
+L.sort(function(a,b){return o==='t'?a.title.localeCompare(b.title,'bn'):o==='a'?(a.author||'').localeCompare(b.author||'','bn'):((a.end||'')<(b.end||'')?-1:1)});
+$('pv').style.columnCount=$('pK').value;$('ph').textContent='পঠিত বইয়ের তালিকা — মোট '+L.length+' টি'+(y?' ('+y+')':'');
+$('pv').innerHTML=L.map(function(b,i){var t=(i+1)+'. <b>'+esc(b.title)+'</b>';if($('pa1').checked&&b.author)t+=' — '+esc(b.author);if($('pc1').checked&&b.cat)t+=' ['+esc(b.cat)+']';if($('pr1').checked&&b.rating)t+=' '+stars(b.rating);if($('pd1').checked&&b.end)t+=' <small>'+dshort(b.end)+'</small>';return '<div>'+t+'</div>'}).join('')||'<div>কোনো বই নেই</div>'}
+
+// ইভেন্ট
+document.querySelector('.tabs').addEventListener('click',function(e){var t=e.target.dataset.t;if(!t)return;if(t==='b'&&$('pb').hidden){S.edit=null;renderForm()}tab(t)});
+$('list').addEventListener('click',function(e){var c=e.target.closest('.bk');if(c)edit(c.dataset.id)});
+$('q').addEventListener('input',function(){S.q=this.value;render()});
+$('sch').addEventListener('click',function(e){if(e.target.dataset.s){S.st=e.target.dataset.s;fillSel();render()}});
+$('fc').addEventListener('change',function(){S.cat=this.value;render()});
+$('fS').addEventListener('click',function(e){var r=+e.target.dataset.r;if(r){S.rate=S.rate===r?0:r;stars_()}});
+$('fA').addEventListener('change',function(){var a=this.value,c=canon(a);if(c!==tidy(a)){toast('"'+tidy(a)+'" → "'+c+'"')}this.value=c});
+$('fU').addEventListener('change',function(){if(this.value==='শেষ করেছি'&&!$('fE').value)$('fE').value=today();if(this.value==='পড়ছি'&&!$('fB').value)$('fB').value=today()});
+$('gb').addEventListener('click',function(){var t=$('fT').value.trim();if(!t){toast('আগে বইয়ের নাম লিখুন');return}if(!navigator.onLine){toast('খুঁজতে নেট লাগবে');return}
+$('gbr').hidden=false;$('gbr').innerHTML='<div class="empty">খোঁজা হচ্ছে…</div>';
+fetch('https://www.googleapis.com/books/v1/volumes?maxResults=8&q=intitle:'+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(j){GBL=(j.items||[]).map(function(i){return i.volumeInfo||{}});
+$('gbr').innerHTML=GBL.length?GBL.map(function(v,i){return '<button type="button" data-i="'+i+'"><b>'+esc(v.title||'')+'</b><br><small>'+esc((v.authors||[]).join(', '))+(v.publisher?' · '+esc(v.publisher):'')+(v.pageCount?' · '+v.pageCount+' পৃ.':'')+'</small></button>'}).join(''):'<div class="empty">কিছু পাওয়া যায়নি। নিজে লিখুন।</div>'},function(){$('gbr').innerHTML='<div class="empty">খোঁজা যায়নি। নিজে লিখুন।</div>'})});
+$('gbr').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=GBL[b.dataset.i];
+if(v.authors)$('fA').value=canon(v.authors.join(', '));if(v.publisher)$('fP').value=v.publisher;if(v.pageCount)$('fG').value=v.pageCount;
+var m={bn:'বাংলা',en:'ইংরেজি',ar:'আরবি',hi:'হিন্দি/উর্দু',ur:'হিন্দি/উর্দু'};if(m[v.language])$('fL').value=m[v.language];$('gbr').hidden=true;toast('তথ্য বসানো হয়েছে, দেখে নিন')});
+$('fsv').addEventListener('click',function(){var t=tidy($('fT').value);if(!t){toast('বইয়ের নাম লিখুন');$('fT').focus();return}
+var b=S.edit&&S.books.filter(function(x){return x.id===S.edit})[0];if(!b){b={id:uid()};S.books.push(b)}
+b.title=t;b.author=canon($('fA').value);b.tr=tidy($('fR').value);b.pub=tidy($('fP').value);b.lang=$('fL').value;b.pages=+$('fG').value||'';b.cat=$('fC').value;b.rating=S.rate;b.how=$('fH').value;b.status=$('fU').value;b.start=$('fB').value;b.end=$('fE').value;b.note=$('fN').value.trim();b.quote=$('fQ').value.trim();
+S.edit=null;fillSel();render();renderPrint();save();tab('a');toast('সংরক্ষিত হয়েছে')});
+$('fcn').addEventListener('click',function(){S.edit=null;tab('a')});
+$('fdl').addEventListener('click',function(){var b=this;if(b.dataset.s){S.books=S.books.filter(function(x){return x.id!==S.edit});S.edit=null;delete b.dataset.s;b.textContent='মুছুন';fillSel();render();save();tab('a')}else{b.dataset.s=1;b.textContent='নিশ্চিত? আবার চাপুন';setTimeout(function(){b.textContent='মুছুন';delete b.dataset.s},3000)}});
+['pS','pY','pK','pO','pa1','pr1','pd1','pc1'].forEach(function(i){$(i).addEventListener('change',renderPrint)});
+$('pp').addEventListener('click',function(){renderPrint();window.print()});
+$('th').addEventListener('click',function(){S.theme=S.theme===''?'light':S.theme==='light'?'dark':'';theme();toast(S.theme==='dark'?'ডার্ক মোড':S.theme==='light'?'ডে মোড':'স্বয়ংক্রিয় মোড');save()});
+$('gr').addEventListener('click',function(){$('sc').hidden=!$('sc').hidden});
+$('cs').addEventListener('click',function(){CFG.url=$('cu').value.trim();CFG.key=$('ck').value.trim();CFG.linked=false;persist();status();sync();toast('সংরক্ষিত')});
+$('cn').addEventListener('click',function(){if(!CFG.url){toast('আগে লিংক ও কোড দিন');return}sync()});
+$('cadd').addEventListener('click',function(){var c=tidy($('cnew').value);if(c&&S.cats.indexOf(c)<0){S.cats.push(c);$('cnew').value='';fillSel();save()}});
+$('cl').addEventListener('click',function(e){var c=e.target.dataset.rc;if(c&&confirm('"'+c+'" বিভাগটি বাদ দেবেন? বইগুলোতে নামটা থেকে যাবে।')){S.cats=S.cats.filter(function(x){return x!==c});fillSel();save()}});
+$('unify').addEventListener('click',function(){var n=unify();fillSel();render();renderPrint();if(n)save();toast(n?n+' টি বইয়ের লেখকের নাম একরূপ হয়েছে':'সব লেখকের নাম আগে থেকেই একরূপ আছে')});
+$('bkb').addEventListener('click',function(){if(!CFG.url||!navigator.onLine){toast('নেট ও গুগল শিটের সংযোগ লাগবে');return}api('backup').then(function(){toast('ব্যাকআপ হয়েছে')},function(){toast('ব্যাকআপ হয়নি')})});
+
+function load(){var r=null;try{r=JSON.parse(localStorage.getItem(LK))}catch(e){}
+if(r&&r.d){S.books=r.d.books||[];S.cats=r.d.cats||CATS.slice();S.theme=r.d.theme||'';upd=r.upd||0;dirty=!!r.dirty;CFG=r.cfg||CFG}else{upd=Date.now()}
+$('cu').value=CFG.url;$('ck').value=CFG.key;init();persist();sync()}
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
+load();
+</script>
+</body>
+</html>
